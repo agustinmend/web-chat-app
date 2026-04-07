@@ -1,0 +1,38 @@
+<div class="chat-container">
+    <aside class="sidebar">
+        <div class="sidebar__header">
+            <a href="/profile" class="sidebar__profile-link">Perfil ></a>
+            <input type="text" class="sidebar__search" placeholder="Search" />
+        </div>
+        
+        <ul class="chat-list">
+            {{#each chats}}
+            <li class="chat-item">
+                <div class="chat-item__avatar"></div>
+                <div class="chat-item__details">
+                    <div class="chat-item__top">
+                        <span class="chat-item__name">{{this.name}}</span>
+                        <span class="chat-item__time">{{this.time}}</span>
+                    </div>
+                    <p class="chat-item__message">
+                        {{#if this.isSticker}}
+                            Tu: Sticker
+                        {{else}}
+                            {{this.lastMessage}}
+                        {{/if}}
+                    </p>
+                </div>
+                {{#if this.unread}}
+                    <span class="chat-item__badge">{{this.unread}}</span>
+                {{/if}}
+            </li>
+            {{/each}}
+        </ul>
+    </aside>
+
+    <main class="chat-main">
+        <div class="chat-main__empty-state">
+            <p>Elige un chat para enviar el mensaje</p>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,80 @@
+<div class="active-chat">
+    {{#if isPlaceholder}}
+        <div class="active-chat__placeholder">
+            <svg class="active-chat__placeholder-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H6L2 24V6C2 4.9 2.9 4 4 4Z" fill="#3369F3"/>
+                <circle cx="8" cy="12" r="1.5" fill="white"/>
+                <circle cx="12" cy="12" r="1.5" fill="white"/>
+                <circle cx="16" cy="12" r="1.5" fill="white"/>
+            </svg>
+            <p>Elige un chat para enviar el mensaje</p>
+        </div>
+    {{else}}
+        <header class="active-chat__header">
+            <div class="active-chat__header-info">
+                <div class="active-chat__header-avatar"></div>
+                <h2 class="active-chat__header-name">{{name}}</h2>
+            </div>
+            <button class="active-chat__header-more">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 8C13.1 8 14 7.1 14 6C14 4.9 13.1 4 12 4C10.9 4 10 4.9 10 6C10 7.1 10.9 8 12 8Z" fill="#1E1E1E"/>
+                    <path d="M12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14Z" fill="#1E1E1E"/>
+                    <path d="M12 20C13.1 20 14 19.1 14 18C14 16.9 13.1 16 12 16C10.9 16 10 16.9 10 18C10 19.1 10.9 20 12 20Z" fill="#1E1E1E"/>
+                </svg>
+            </button>
+        </header>
+
+        <ul class="message-list">
+            <li class="date-separator"><span>19 de Junio</span></li>
+
+            <li class="message message--received">
+                <article class="message__bubble">
+                    <p class="message__text">
+                        ¡Hola! Mira, aquí salió una parte interesante de la historia lunar espacial: en algún momento, la NASA le pidió a Hasselblad que adaptara el modelo SWC para los vuelos a la Luna. Ahora todos sabemos que los astronautas volaron con el modelo 500 EL, y por cierto, todos los cuerpos de esas cámaras aún están en la superficie de la Luna, ya que los astronautas solo se llevaron las cintas con la película.
+                        <br><br>
+                        Al final, Hasselblad adaptó el SWC para el espacio, pero algo salió mal y nunca llegaron a la nave. En total, se produjeron 25 unidades, y una de ellas se vendió recientemente en una subasta por 45,000 euros.
+                    </p>
+                    <time class="message__time">11:56</time>
+                </article>
+            </li>
+
+            <li class="message message--received">
+                <article class="message__bubble message__bubble--media">
+                    <img src="https://ya-webdesign.com/transparent250_/hasselblad-png-15.png" alt="Cámara Hasselblad" class="message__image">
+                    <time class="message__time">11:56</time>
+                </article>
+            </li>
+
+            <li class="message message--sent">
+                <article class="message__bubble">
+                    <p class="message__text">Super!</p>
+                    <div class="message__metadata">
+                        <time class="message__time">12:00</time>
+                        <svg class="message__ticks" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 6L4 9L11 2" stroke="#3369F3" stroke-width="1.5"/>
+                            <path d="M6 9L11 4" stroke="#3369F3" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                </article>
+            </li>
+        </ul>
+
+        <footer class="input-area">
+            <button class="input-area__attachment">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.5 6V17.5C16.5 19.71 14.71 21.5 12.5 21.5C10.29 21.5 8.5 19.71 8.5 17.5V5C8.5 3.34 9.84 2 11.5 2C13.16 2 14.5 3.34 14.5 5V15.5C14.5 16.05 14.05 16.5 13.5 16.5C12.95 16.5 12.5 16.05 12.5 15.5V6H11V15.5C11 16.88 12.12 18 13.5 18C14.88 18 16 16.88 16 15.5V5C16 2.51 13.99 0.5 11.5 0.5C9.01 0.5 7 2.51 7 5V17.5C7 20.54 9.46 23 12.5 23C15.54 23 18 20.54 18 17.5V6H16.5Z" fill="#999999"/>
+                </svg>
+            </button>
+            <form class="input-area__form">
+                <input type="text" class="input-area__text" placeholder="Mensaje" name="message">
+                <button type="submit" class="input-area__send">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L15 5L12 8" stroke="white" stroke-width="2"/>
+                        <path d="M12 2L9 5L12 8" stroke="white" stroke-width="2"/>
+                        <path d="M12 2V22" stroke="white" stroke-width="2"/>
+                    </svg>
+                </button>
+            </form>
+        </footer>
+    {{/if}}
+</div>

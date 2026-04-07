@@ -1,0 +1,121 @@
+.chat-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+.sidebar {
+    width: 300px;
+    background-color: #fbfbfb;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar__header {
+    padding: 16px;
+    display: flex;
+    flex-direction: column; 
+    gap: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.sidebar__profile-link {
+    text-align: right;
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sidebar__search {
+    padding: 8px;
+    border: none;
+    background-color: #eee;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.chat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+}
+
+.chat-item {
+    display: flex;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    position: relative;
+}
+
+.chat-item:hover {
+    background-color: #f0f0f0;
+}
+
+.chat-item__avatar {
+    width: 48px;
+    height: 48px;
+    background-color: #eee;
+    border-radius: 50%;
+    margin-right: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.chat-item__details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.chat-item__top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.chat-item__name {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.chat-item__time {
+    font-size: 12px;
+    color: #999;
+}
+
+.chat-item__message {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.chat-item__badge {
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    background-color: #3369f3;
+    color: #FFF;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-main {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+}
+
+.chat-main__empty-state {
+    color: #999;
+    font-size: 14px;
+}
