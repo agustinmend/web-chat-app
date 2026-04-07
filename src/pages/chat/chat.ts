@@ -1,5 +1,6 @@
 import Handlebars from 'handlebars';
 import chatTemplateStr from './chat.hbs?raw';
+import conversationTemplateStr from '../../block/conversation/conversation.hbs?raw';
 import './chat.css';
 
 const chatData = {
@@ -19,4 +20,28 @@ const chatData = {
 export function renderChat(): string {
     const template = Handlebars.compile(chatTemplateStr);
     return template(chatData);
+}
+
+export function initChatController(): void {
+    const chatList = document.querySelector('.chat-list');
+    const activeChatContainer = document.getElementById('active-chat-container');
+
+    if (!chatList || !activeChatContainer) return;
+
+    const convTemplate = Handlebars.compile(conversationTemplateStr);
+
+    activeChatContainer.innerHTML = convTemplate({ isPlaceholder: true });
+
+    chatList.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement;
+        const chatItem = target.closest('.chat-item');
+
+        if (chatItem) {
+            const chatName = chatItem.getAttribute('data-name');
+            activeChatContainer.innerHTML = convTemplate({ 
+                isPlaceholder: false, 
+                name: chatName 
+            });
+        }
+    });
 }
