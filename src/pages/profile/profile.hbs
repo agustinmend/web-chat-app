@@ -1,0 +1,44 @@
+<div class="profile-layout">
+    <aside class="profile-sidebar">
+        <button class="profile-sidebar__back-btn" aria-label="Volver al chat">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="14" r="14" fill="#3369F3"/>
+                <path d="M20 13H10.83L14.71 9.12L13.3 7.7L6.6 14.4L13.3 21.1L14.71 19.69L10.83 15H20V13Z" fill="white"/>
+            </svg>
+        </button>
+    </aside>
+
+    <main class="profile-content">
+        <div class="profile-card">
+            <div class="profile-card__header">
+                <div class="profile-card__avatar">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M35.0001 5.00016H5.00008C3.16675 5.00016 1.68341 6.50016 1.68341 8.3335L1.66675 31.6668C1.66675 33.5002 3.16675 35.0002 5.00008 35.0002H35.0001C36.8334 35.0002 38.3334 33.5002 38.3334 31.6668V8.3335C38.3334 6.50016 36.8334 5.00016 35.0001 5.00016ZM35.0001 31.6668H5.00008V8.3335H35.0001V31.6668ZM24.0001 23.3335L19.0001 16.6668L11.6667 26.6668H28.3334L24.0001 23.3335Z" fill="#CDCDCD"/>
+                    </svg>
+                </div>
+                <h1 class="profile-card__name">{{name}}</h1>
+            </div>
+
+            <ul class="profile-fields">
+                {{#each fields}}
+                <li class="profile-fields__item">
+                    <span class="profile-fields__label">{{this.label}}</span>
+                    <span class="profile-fields__value">{{this.value}}</span>
+                </li>
+                {{/each}}
+            </ul>
+
+            <ul class="profile-actions">
+                <li class="profile-actions__item">
+                    <a href="" class="profile-actions__link profile-actions__link--primary">Cambiar datos</a>
+                </li>
+                <li class="profile-actions__item">
+                    <a href="" class="profile-actions__link profile-actions__link--primary">Cambiar contraseña</a>
+                </li>
+                <li class="profile-actions__item">
+                    <a href="" class="profile-actions__link profile-actions__link--danger">Salir</a>
+                </li>
+            </ul>
+        </div>
+    </main>
+</div>
